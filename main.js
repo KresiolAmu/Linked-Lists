@@ -12,12 +12,13 @@ class LinkedList {
 
     append(value) {
         let current = this.node;
+        let counter = 0;
         while (current.nextNode !== null) {
             counter++;
             current = current.nextNode;
         }
         let node = new Node(value);
-        current.nextNode = node;
+        current.value === null ? (this.node = node) : (current.nextNode = node);
     }
 
     prepend(value) {
@@ -175,6 +176,16 @@ class LinkedList {
 // let test = new Node("dog", "cat");
 // console.log(test["value"], test["nextNode"]);
 
-let newList = new LinkedList();
-console.log(newList.tail());
-console.log(newList.toString());
+// let newList = new LinkedList();
+// console.log(newList.tail());
+// console.log(newList.toString());
+
+const list = new LinkedList();
+
+list.append("dog");
+list.append("cat");
+list.append("parrot");
+list.append("hamster");
+list.append("snake");
+list.append("turtle");
+console.log(list.toString());
